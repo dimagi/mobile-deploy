@@ -20,6 +20,11 @@ def get_cross_branch(target_repo, source_pr):
     """
     url = "{}/pull/(\d+)".format(target_repo.html_url)
     search_pattern = "[Cc]ross-?(request)?:?(\s?){}".format(url)
+    if not source_pr.body:
+        sys.exit(
+            "PR #{} has an empty description, so its cross-request link can't be read. "
+            "Add a description and re-run this job.".format(source_pr.number)
+        )
     cross_request_search = re.search(search_pattern, source_pr.body)
 
     if cross_request_search:
