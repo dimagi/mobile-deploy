@@ -3,6 +3,11 @@
 """
 Checkout target repo with branch noted as cross-request dependency for a given
 pull request of the source repo.
+
+commcare-android's PR CI downloads this script (and requirements.txt) at a
+pinned commit: MOBILE_DEPLOY_SHA in
+.github/workflows/commcare-android-pr-workflow.yml. After changing either file
+here, update that SHA so CI uses the new version.
 """
 
 import github3
